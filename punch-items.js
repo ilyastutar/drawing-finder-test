@@ -143,9 +143,26 @@
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
    try{
     const response=await fetch(url,{cache:'no-store',signal:controller.signal});
-    if(!response.ok)throw Error(response.status===401||response.status===403?'Session or access unavailable. Please sign in again.':'Punch server request failed ('+response.status+').');
+    if(response.status===409){const error=Error('Punch data changed during loading. Please retry.');error.status=409;throw error}if(!response.ok)throw Error(response.status===401||response.status===403?'Session or access unavailable. Please sign in again.':'Punch server request failed ('+response.status+').');
     const data=await response.json();if(!data.ok)throw Error('Punch server could not return the snapshot.');return data;
    }finally{clearTimeout(timer)}
+  }
+  async function completeSnapshot(since){
+   for(let attempt=0;attempt<2;attempt++){
+    try{
+     const first=await requestSnapshot(base+'/api/public/punch?paged=1'+(since?'&since='+encodeURIComponent(since):''));
+     if(!first.paged||first.unchanged||!first.connected)return first;
+     const rows=[...first.rows];let next=first.nextPage;
+     if(first.page!==0||!Number.isSafeInteger(first.totalRows))throw Error('Invalid punch page.');
+     while(next!==null){
+      const part=await requestSnapshot(base+'/api/public/punch?paged=1&revision='+encodeURIComponent(first.revision)+'&page='+next);
+      if(!part.ok||!part.paged||part.revision!==first.revision||part.page!==next||!Array.isArray(part.rows)||part.totalRows!==first.totalRows||part.nextPage!==null&&part.nextPage<=next)throw Error('Incomplete punch pages.');
+      rows.push(...part.rows);if(rows.length>first.totalRows)throw Error('Unexpected punch row count.');next=part.nextPage;
+     }
+     if(rows.length!==first.totalRows)throw Error('Incomplete punch snapshot. Previous data retained.');
+     const {paged,page,nextPage,totalRows,...meta}=first;return {...meta,rows};
+    }catch(error){if(error.status!==409||attempt===1)throw error;since=null}
+   }
   }
   async function refresh(options={}){
 
@@ -155,13 +172,13 @@
 
     await restored;
 
-    let data=await requestSnapshot(base+'/api/public/punch'+(!options.full&&snapshot?.revision?'?since='+encodeURIComponent(snapshot.revision):''));
+    let data=await completeSnapshot(!options.full?snapshot?.revision:null);
     lastServerCheck=new Date().toISOString();refreshError='';
     lastChecked=data.checkedAt||null;
 
     if(data.connected){
 
-     try{data=mergeSnapshot(snapshot,data)}catch{data=mergeSnapshot(null,await requestSnapshot(base+'/api/public/punch'))}
+     try{data=mergeSnapshot(snapshot,data)}catch{data=mergeSnapshot(null,await completeSnapshot(null))}
 
      snapshot=data;
 
