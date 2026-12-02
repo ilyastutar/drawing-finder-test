@@ -1,0 +1,38 @@
+#punchDashboard .delivery-section-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;border-bottom:1px solid #c5d8e6;padding:0 0 5px}
+#punchDashboard .delivery-section-tabs button{position:relative;flex:none;border:1px solid #c5d8e6;border-radius:8px;padding:10px 24px;font:600 14px system-ui;background:#fff;color:#355870;cursor:pointer}
+#punchDashboard .delivery-section-tabs button[aria-selected=true]{background:#e2eef5;color:#165d7a}
+#punchDashboard .delivery-section-tabs button[aria-selected=true]::after{content:'';position:absolute;inset:auto 12px 0;border-bottom:3px solid currentColor}
+#punchDashboard #delivery-punch-panel[hidden],#cableDashboard[hidden],#cableDashboard [hidden]{display:none!important}
+#cableDashboard{color:#284b60;font:14px system-ui,sans-serif}
+#cableDashboard .cd-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
+#cableDashboard h2{margin:0;font-size:25px}#cableDashboard h3{margin:0 0 12px;font-size:16px}
+#cableDashboard .cd-header p{margin:5px 0 0;font-size:11px;color:#5a7587}
+#cableDashboard .cd-controls{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid #d1e0e9;border-radius:12px;padding:12px}
+#cableDashboard .cd-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;flex:1;min-width:135px}
+#cableDashboard :is(select,input){width:100%;box-sizing:border-box;border:1px solid #b9cfde;border-radius:7px;padding:8px;background:#fff;color:inherit;font:inherit;min-height:36px}
+#cableDashboard [data-message]{color:#a44920;margin:8px 0;min-height:0}
+#cableDashboard .cd-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+#cableDashboard .cd-metrics article,#cableDashboard .cd-summary article,#cableDashboard .cd-chart{background:#fff;border:1px solid #d1e0e9;border-radius:12px;padding:18px}
+#cableDashboard .cd-metrics article{border-top:3px solid #3c8c9b}
+#cableDashboard .cd-metrics span,#cableDashboard .cd-metrics small{display:block;color:#567185;font-size:12px}
+#cableDashboard .cd-metrics strong{display:block;font-size:28px;margin:8px 0}
+#cableDashboard .cd-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#cableDashboard .cd-big{display:block;font-size:30px;color:#24687c}#cableDashboard .cd-big small{font-size:14px}
+#cableDashboard progress{display:block;width:100%;height:13px;margin:12px 0;accent-color:#33888b}
+#cableDashboard .cd-summary p{margin:8px 0;font-size:12px;color:#567185}
+#cableDashboard .cd-notes{margin:12px 0;padding:10px 14px;border:1px solid #d1e0e9;border-radius:9px;font-size:12px}#cableDashboard summary{cursor:pointer}
+#cableDashboard .cd-chart{margin:12px 0}#cableDashboard [data-chart]{overflow-x:auto}#cableDashboard svg{display:block;width:100%;max-height:300px}#cableDashboard svg rect{fill:#39868f}#cableDashboard svg text{font:10px system-ui;fill:currentColor}
+#cableDashboard .cd-table-wrap{overflow:auto;max-height:390px;border:1px solid #d1e0e9;border-radius:12px;margin:12px 0;background:#fff}
+#cableDashboard .cd-table{border-collapse:collapse;table-layout:auto!important;width:100%;font-size:12px}
+#cableDashboard caption{text-align:left;font-size:15px;font-weight:600;padding:14px}
+#cableDashboard .cd-table :is(th,td){position:static;padding:10px 14px!important;text-align:right;border:0;border-bottom:1px solid #e1eaf0;background:transparent;white-space:nowrap;font-size:12px;line-height:1.4}
+#cableDashboard .cd-table th{color:#365f74}#cableDashboard .cd-table thead th{background:#eaf2f7;position:sticky;top:0;z-index:1}
+#cableDashboard .cd-table :is(th,td):first-child{text-align:left}#cableDashboard .cd-table .cd-down{color:#a7462d;font-weight:600}
+#punchDashboard .delivery-section-tabs button:focus-visible,#cableDashboard :is(button,input,select,summary):focus-visible{outline:2px solid #157da3;outline-offset:2px}
+html[data-theme=dark] #cableDashboard{color:#deebf2}html[data-theme=dark] #cableDashboard :is(.cd-controls,.cd-metrics article,.cd-summary article,.cd-chart,.cd-table-wrap,select,input),html[data-theme=dark] #punchDashboard .delivery-section-tabs button{background:#193442;color:#deebf2;border-color:#416375}
+html[data-theme=dark] #cableDashboard :is(p,small,.cd-metrics span,.cd-big,th){color:#bfd9e7}html[data-theme=dark] #cableDashboard .cd-table thead th{background:#294959}html[data-theme=dark] #punchDashboard .delivery-section-tabs button[aria-selected=true]{background:#2c5368;color:#fff}
+@media(max-width:800px){#cableDashboard .cd-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#cableDashboard .cd-summary{grid-template-columns:1fr}#cableDashboard .cd-header{align-items:flex-start}#cableDashboard .cd-metrics strong{font-size:23px}#punchDashboard .delivery-section-tabs button{padding:10px 20px}}
+#cableDashboard .cd-metrics.cd-six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1450px){#cableDashboard .cd-metrics.cd-six{grid-template-columns:repeat(6,minmax(0,1fr))}#cableDashboard .cd-metrics.cd-six strong{font-size:25px}}
+@media(max-width:800px){#cableDashboard .cd-metrics.cd-six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){body.operations:has(#punchDashboard:not([hidden])) main{padding-top:calc(var(--access-bar-height,116px) + 8px)!important}#punchDashboard .delivery-section-tabs{scroll-margin-top:calc(var(--access-bar-height,116px) + 8px)}}
