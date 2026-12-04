@@ -1,38 +1,108 @@
 #punchDashboard .delivery-section-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;border-bottom:1px solid #c5d8e6;padding:0 0 5px}
 #punchDashboard .delivery-section-tabs button{position:relative;flex:none;border:1px solid #c5d8e6;border-radius:8px;padding:10px 24px;font:600 14px system-ui;background:#fff;color:#355870;cursor:pointer}
-#punchDashboard .delivery-section-tabs button[aria-selected=true]{background:#e2eef5;color:#165d7a}
-#punchDashboard .delivery-section-tabs button[aria-selected=true]::after{content:'';position:absolute;inset:auto 12px 0;border-bottom:3px solid currentColor}
+#punchDashboard .delivery-section-tabs button[aria-selected=true]{background:#e2eef5;color:#165d7a;box-shadow:inset 0 -3px #24788a}
 #punchDashboard #delivery-punch-panel[hidden],#cableDashboard[hidden],#cableDashboard [hidden]{display:none!important}
-#cableDashboard{color:#284b60;font:14px system-ui,sans-serif}
-#cableDashboard .cd-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
-#cableDashboard h2{margin:0;font-size:25px}#cableDashboard h3{margin:0 0 12px;font-size:16px}
-#cableDashboard .cd-header p{margin:5px 0 0;font-size:11px;color:#5a7587}
-#cableDashboard .cd-controls{display:flex;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid #d1e0e9;border-radius:12px;padding:12px}
-#cableDashboard .cd-controls label{display:flex;flex-direction:column;gap:5px;font-size:12px;flex:1;min-width:135px}
-#cableDashboard :is(select,input){width:100%;box-sizing:border-box;border:1px solid #b9cfde;border-radius:7px;padding:8px;background:#fff;color:inherit;font:inherit;min-height:36px}
-#cableDashboard [data-message]{color:#a44920;margin:8px 0;min-height:0}
-#cableDashboard .cd-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
-#cableDashboard .cd-metrics article,#cableDashboard .cd-summary article,#cableDashboard .cd-chart{background:#fff;border:1px solid #d1e0e9;border-radius:12px;padding:18px}
-#cableDashboard .cd-metrics article{border-top:3px solid #3c8c9b}
-#cableDashboard .cd-metrics span,#cableDashboard .cd-metrics small{display:block;color:#567185;font-size:12px}
-#cableDashboard .cd-metrics strong{display:block;font-size:28px;margin:8px 0}
-#cableDashboard .cd-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#cableDashboard .cd-big{display:block;font-size:30px;color:#24687c}#cableDashboard .cd-big small{font-size:14px}
-#cableDashboard progress{display:block;width:100%;height:13px;margin:12px 0;accent-color:#33888b}
-#cableDashboard .cd-summary p{margin:8px 0;font-size:12px;color:#567185}
-#cableDashboard .cd-notes{margin:12px 0;padding:10px 14px;border:1px solid #d1e0e9;border-radius:9px;font-size:12px}#cableDashboard summary{cursor:pointer}
-#cableDashboard .cd-chart{margin:12px 0}#cableDashboard [data-chart]{overflow-x:auto}#cableDashboard svg{display:block;width:100%;max-height:300px}#cableDashboard svg rect{fill:#39868f}#cableDashboard svg text{font:10px system-ui;fill:currentColor}
-#cableDashboard .cd-table-wrap{overflow:auto;max-height:390px;border:1px solid #d1e0e9;border-radius:12px;margin:12px 0;background:#fff}
-#cableDashboard .cd-table{border-collapse:collapse;table-layout:auto!important;width:100%;font-size:12px}
-#cableDashboard caption{text-align:left;font-size:15px;font-weight:600;padding:14px}
-#cableDashboard .cd-table :is(th,td){position:static;padding:10px 14px!important;text-align:right;border:0;border-bottom:1px solid #e1eaf0;background:transparent;white-space:nowrap;font-size:12px;line-height:1.4}
-#cableDashboard .cd-table th{color:#365f74}#cableDashboard .cd-table thead th{background:#eaf2f7;position:sticky;top:0;z-index:1}
-#cableDashboard .cd-table :is(th,td):first-child{text-align:left}#cableDashboard .cd-table .cd-down{color:#a7462d;font-weight:600}
-#punchDashboard .delivery-section-tabs button:focus-visible,#cableDashboard :is(button,input,select,summary):focus-visible{outline:2px solid #157da3;outline-offset:2px}
-html[data-theme=dark] #cableDashboard{color:#deebf2}html[data-theme=dark] #cableDashboard :is(.cd-controls,.cd-metrics article,.cd-summary article,.cd-chart,.cd-table-wrap,select,input),html[data-theme=dark] #punchDashboard .delivery-section-tabs button{background:#193442;color:#deebf2;border-color:#416375}
-html[data-theme=dark] #cableDashboard :is(p,small,.cd-metrics span,.cd-big,th){color:#bfd9e7}html[data-theme=dark] #cableDashboard .cd-table thead th{background:#294959}html[data-theme=dark] #punchDashboard .delivery-section-tabs button[aria-selected=true]{background:#2c5368;color:#fff}
-@media(max-width:800px){#cableDashboard .cd-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#cableDashboard .cd-summary{grid-template-columns:1fr}#cableDashboard .cd-header{align-items:flex-start}#cableDashboard .cd-metrics strong{font-size:23px}#punchDashboard .delivery-section-tabs button{padding:10px 20px}}
-#cableDashboard .cd-metrics.cd-six{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(min-width:1450px){#cableDashboard .cd-metrics.cd-six{grid-template-columns:repeat(6,minmax(0,1fr))}#cableDashboard .cd-metrics.cd-six strong{font-size:25px}}
-@media(max-width:800px){#cableDashboard .cd-metrics.cd-six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#cableDashboard{--cd-ink:#234654;--cd-muted:#536d7a;--cd-line:#cfdee5;--cd-paper:#fff;--cd-bg:#eef4f7;--cd-accent:#237f83;--cd-track:#ddebef;color:var(--cd-ink);font:14px/1.5 system-ui,sans-serif}
+#cableDashboard *{box-sizing:border-box}
+#cableDashboard h2{margin:0;font:650 25px/1.25 system-ui}
+#cableDashboard h3{margin:0;font:650 16px/1.4 system-ui}
+#cableDashboard p{font-size:13px;margin:6px 0;color:var(--cd-muted)}
+#cableDashboard button{font:600 13px/1.4 system-ui;border:1px solid var(--cd-line);border-radius:7px;background:var(--cd-paper);color:var(--cd-ink);padding:9px 13px;cursor:pointer}
+#cableDashboard button:disabled{opacity:.6;cursor:wait}
+#cableDashboard .cd-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}
+#cableDashboard .cd-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;background:var(--cd-paper);border:1px solid var(--cd-line);padding:11px 14px;border-radius:10px}
+#cableDashboard .cd-controls label{font:500 12px/1.5 system-ui;display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;color:var(--cd-muted)}
+#cableDashboard .cd-controls label:has([data-subsystem]){flex:1.5}
+#cableDashboard :is(select,input){width:100%;min-height:37px;border:1px solid var(--cd-line);background:var(--cd-paper);color:var(--cd-ink);font:14px system-ui;border-radius:6px;padding:7px 10px}
+#cableDashboard [data-message]{color:#a34824;margin:6px 0}#cableDashboard [data-message]:empty{display:none}
+#cableDashboard .cd-overview{display:grid;grid-template-columns: minmax(330px,1fr) 2fr;gap:14px;margin-top:14px}
+#cableDashboard .cd-completion{display:flex;align-items:center;gap:23px;background:#183f50;color:#fff;border-radius:12px;padding:24px}
+#cableDashboard .cd-completion p,#cableDashboard .cd-completion small{color:#d2e6ee}
+#cableDashboard .cd-completion h3{color:#fff}
+#cableDashboard .cd-ring{flex:none;width:130px;height:130px;border-radius:50%;background:conic-gradient(#69d1b3 calc(var(--cd-value)*1%),#365a68 0);padding:9px}
+#cableDashboard .cd-ring>div{background:#183f50;border-radius:50%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#cableDashboard .cd-ring strong{font:650 28px/1.25 system-ui;letter-spacing:-1px}
+#cableDashboard .cd-ring span{font-size:12px;color:#d2e6ee}
+#cableDashboard .cd-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--cd-paper);border:1px solid var(--cd-line);border-radius:12px;padding:22px 0}
+#cableDashboard .cd-metrics article{padding:0 18px;border-right:1px solid var(--cd-line)}
+#cableDashboard .cd-metrics article:last-child{border:0}
+#cableDashboard .cd-metrics span{display:block;color:var(--cd-muted);font-size:13px;min-height:40px}
+#cableDashboard .cd-metrics strong{display:block;font:650 27px/1.4 system-ui;letter-spacing:-.7px;margin:8px 0;overflow-wrap:anywhere}
+#cableDashboard .cd-metrics small{font-size:12px;color:var(--cd-muted);display:block}
+#cableDashboard .cd-notes{margin:12px 0;padding:9px 13px;border:1px solid var(--cd-line);border-radius:8px;font-size:12px}
+#cableDashboard summary{cursor:pointer;color:var(--cd-muted)}
+#cableDashboard .cd-analysis{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr);gap:14px}
+#cableDashboard .cd-card{border:1px solid var(--cd-line);border-radius:12px;background:var(--cd-paper);padding:18px;min-width:0}
+#cableDashboard .cd-card>header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:12px}
+#cableDashboard .cd-unit{font-size:12px;background:var(--cd-bg);padding:5px 9px;border-radius:5px;white-space:nowrap}
+#cableDashboard [data-chart]{overflow-x:auto}
+#cableDashboard svg{display:block;width:100%;max-height:270px;color:var(--cd-muted)}
+#cableDashboard svg text{font:11px system-ui;fill:currentColor}
+#cableDashboard svg rect{fill:var(--cd-accent)}
+#cableDashboard svg .cd-partial{fill:#8bb5bc}
+#cableDashboard .cd-gridline{stroke:var(--cd-line);stroke-width:1}
+#cableDashboard .cd-pace{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:20px;border-top:1px solid var(--cd-line);padding-top:15px;margin-top:5px}
+#cableDashboard .cd-pace span,#cableDashboard .cd-pace small{display:block;color:var(--cd-muted);font-size:12px}
+#cableDashboard .cd-pace strong{font-size:20px;display:block;margin:4px 0;font-weight:650}
+#cableDashboard .cd-pace strong.cd-down{color:#a84b35}
+#cableDashboard .cd-bar-row{display:block;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid var(--cd-line);padding:14px 0;border-radius:0}
+#cableDashboard .cd-bar-row:hover{background:var(--cd-bg)}
+#cableDashboard .cd-bar-row>span{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+#cableDashboard .cd-bar-row small{color:var(--cd-muted);font-size:12px;font-weight:400}
+#cableDashboard progress{display:block;appearance:none;width:100%;height:7px;accent-color:var(--cd-accent);margin:9px 0;border:0;border-radius:4px;overflow:hidden;background:var(--cd-track)}
+#cableDashboard progress::-webkit-progress-bar{background:var(--cd-track)}
+#cableDashboard progress::-webkit-progress-value{background:var(--cd-accent);border-radius:4px}
+#cableDashboard progress::-moz-progress-bar{background:var(--cd-accent)}
+#cableDashboard .cd-stage{margin:15px 0}
+#cableDashboard .cd-stage strong{float:right}
+#cableDashboard .cd-stage small{color:var(--cd-muted)}
+#cableDashboard .cd-subsystems{margin-top:14px}
+#cableDashboard [data-groups]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:26px}
+#cableDashboard .cd-muted{font-size:12px;margin-top:17px}
+#punchDashboard .delivery-section-tabs button:focus-visible,#cableDashboard :is(button,input,select,summary):focus-visible{outline:3px solid #348fc0;outline-offset:3px}
+html[data-theme=dark] #cableDashboard{--cd-ink:#dfedf2;--cd-muted:#b8ceda;--cd-line:#405e6d;--cd-paper:#193442;--cd-bg:#244653;--cd-accent:#69c7b9;--cd-track:#345563}
+html[data-theme=dark] #punchDashboard .delivery-section-tabs button{background:#193442;color:#dfedf2;border-color:#405e6d}
+html[data-theme=dark] #punchDashboard .delivery-section-tabs button[aria-selected=true]{background:#2c5368}
+@media(max-width:1250px){#cableDashboard .cd-overview{grid-template-columns:1fr}#cableDashboard .cd-completion{padding:16px 24px}#cableDashboard .cd-ring{width:105px;height:105px}#cableDashboard .cd-metrics span{min-height:0}#cableDashboard [data-groups]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){#cableDashboard .cd-analysis{grid-template-columns:1fr}#cableDashboard .cd-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}#cableDashboard .cd-metrics article:nth-child(2){border:0}#cableDashboard [data-groups]{grid-template-columns:repeat(2,minmax(0,1fr))}#cableDashboard .cd-pace{gap:10px}#cableDashboard .cd-pace strong{font-size:17px}#cableDashboard .cd-controls label{min-width:125px}}
+@media(max-width:480px){#cableDashboard .cd-header{align-items:start}#cableDashboard h2{font-size:22px}#cableDashboard .cd-completion{gap:16px}#cableDashboard .cd-metrics strong{font-size:24px}#cableDashboard [data-groups]{grid-template-columns:1fr}#cableDashboard .cd-pace{grid-template-columns:1fr 1fr}#cableDashboard .cd-pace>div:last-child{grid-column:1/-1}#cableDashboard .cd-card{padding:14px}}
 @media(max-width:700px){body.operations:has(#punchDashboard:not([hidden])) main{padding-top:calc(var(--access-bar-height,116px) + 8px)!important}#punchDashboard .delivery-section-tabs{scroll-margin-top:calc(var(--access-bar-height,116px) + 8px)}}
+
+#cableDashboard .cd-metrics article{border-radius:0;box-shadow:none;background:transparent;border-top:0;border-bottom:0;border-left:0;margin:0}
+/* v0.36.5 — align Cables / Termination with Punch completion and charts */
+#cableDashboard [data-report]{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+#cableDashboard .cd-overview{display:contents}
+#cableDashboard .cd-completion{grid-column:1;grid-row:1 / 4;display:block;padding:16px;background:var(--cd-paper);color:var(--cd-ink);border:1px solid var(--cd-line);border-radius:12px}
+#cableDashboard .cd-completion h3{color:var(--cd-ink)}
+#cableDashboard .cd-completion p,#cableDashboard .cd-completion small{color:var(--cd-muted)}
+#cableDashboard .cd-metrics{grid-column:2;padding:18px 0}
+#cableDashboard .cd-notes{grid-column:2;margin:0}
+#cableDashboard .cd-analysis{grid-column:2;grid-template-columns:minmax(0,1fr)}
+#cableDashboard .cd-analysis>.cd-card:last-child{display:none}
+#cableDashboard .cd-subsystems{grid-column:1/-1;margin:0}
+#cableDashboard .cd-count-ring{position:relative;width:210px;height:210px;margin:12px auto}
+#cableDashboard .cd-count-ring svg{width:100%;height:100%;max-height:none;transform:rotate(-90deg)}
+#cableDashboard .cd-count-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#cableDashboard .cd-count-ring strong{font:750 36px/1.2 system-ui;color:#c7392d;letter-spacing:-1px}
+#cableDashboard .cd-count-ring span{font-size:15px;color:#b83429;font-weight:750}
+#cableDashboard .cd-count-ring small{font-size:12px;margin-top:5px}
+#cableDashboard .cd-remaining-box{display:grid;grid-template-columns:1fr auto;gap:6px 10px;text-align:left;border:1px solid #f1b3ab;border-left:4px solid #dc493b;background:#fff1ee;color:#a92b23;padding:12px;border-radius:9px;margin:12px 0 16px}
+#cableDashboard .cd-remaining-box>span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:750}
+#cableDashboard .cd-remaining-box i{width:11px;height:11px;background:#dc493b;border-radius:3px}
+#cableDashboard .cd-remaining-box strong{font-size:24px}
+#cableDashboard .cd-remaining-box small{grid-column:1/-1;color:inherit;font-size:12px}
+#cableDashboard .cd-count-legend{display:grid;justify-content:center;gap:7px}
+#cableDashboard .cd-count-legend span,#cableDashboard .cd-chart-legend span{display:flex;align-items:center;gap:6px;font-size:12px}
+#cableDashboard .cd-count-legend i,#cableDashboard .cd-chart-legend i{width:11px;height:11px;border-radius:3px;flex:none}
+#cableDashboard .cd-complete-total{text-align:center;margin:15px 0 0;color:var(--cd-ink)}
+#cableDashboard .cd-complete-total strong{font-size:15px}
+#cableDashboard .cd-chart-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:8px 0 12px}
+#cableDashboard .cd-all-complete :is(strong,span){color:#258260}
+#cableDashboard .cd-remaining-box.cd-all-complete{background:#e8f6ed;border-color:#75b795;color:#246a49}
+#cableDashboard .cd-remaining-box.cd-all-complete i{background:#258260}
+html[data-theme=dark] #cableDashboard .cd-remaining-box{background:#492f31;border-color:#9d5550;color:#ffd2cb}
+html[data-theme=dark] #cableDashboard .cd-count-ring :is(strong,span){color:#ff9385}
+html[data-theme=dark] #cableDashboard .cd-all-complete :is(strong,span){color:#87dfb6}
+html[data-theme=dark] #cableDashboard .cd-remaining-box.cd-all-complete{background:#203f34;color:#c5f1d9}
+@media(max-width:1100px){#cableDashboard [data-report]{grid-template-columns:230px minmax(0,1fr)}#cableDashboard .cd-count-ring{width:190px;height:190px}#cableDashboard .cd-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
+@media(max-width:700px){#cableDashboard [data-report]{grid-template-columns:minmax(0,1fr)}#cableDashboard :is(.cd-completion,.cd-metrics,.cd-notes,.cd-analysis,.cd-subsystems){grid-column:1;grid-row:auto}#cableDashboard .cd-completion{max-width:none}#cableDashboard .cd-count-ring{width:200px;height:200px}#cableDashboard .cd-remaining-box{max-width:320px;margin-inline:auto}}
